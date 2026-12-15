@@ -1,0 +1,29 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.frontiers.worldcommand"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.frontiers.worldcommand"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir("generated/frontiersAssets"))
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def copyGame = tasks.register("copyFrontiersGame", Sync) {
+    from(rootProject.projectDir.parentFile)
+    include "index.html", "world.js", "emblems.js", "tactics.js", "frontier-ui.js",
+            "frontier-ui.css", "manifest.webmanifest", "icon.svg", "sw.js"
+    into(layout.buildDirectory.dir("generated/frontiersAssets/www"))
+}
+tasks.named("preBuild").configure { dependsOn(copyGame) }

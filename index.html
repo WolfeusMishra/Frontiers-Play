@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111b1d">
+  <title>Frontiers — World Command</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="frontier-ui.css?v=14">
+</head>
+<body>
+  <main id="game">
+    <canvas id="map" aria-label="Interactive world map"></canvas>
+    <canvas id="motion" aria-hidden="true"></canvas>
+    <header class="hud">
+      <div class="brand"><span class="crest">✳</span><div><b>FRONTIERS</b><small>WORLD COMMAND</small></div></div>
+      <div class="resources">
+        <div><small>TREASURY</small><strong id="money">$100</strong></div>
+        <div><small>TERRITORIES</small><strong id="held">1</strong></div>
+        <div><small>NEXT GROWTH</small><strong id="growth">5s</strong></div>
+      </div>
+      <div class="headerActions"><button id="pause" title="Pause or resume">Ⅱ</button><button id="menu">Menu</button></div>
+    </header>
+    <div class="mapTools">
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="continentView" title="Fit current continent">Land</button>
+      <button id="worldView" title="View the whole world">World</button>
+      <button id="homeView" title="Return to your selected territory">◎</button>
+    </div>
+    <div class="mapBadge" id="mapBadge">Asteria · Map 1/10</div>
+    <section class="command" id="command">
+      <label id="baseControls" hidden>Reserve base <select id="baseSelect"></select></label>
+      <div class="commandHead"><div><small id="regionContinent">ASTERIA</small><h1 id="regionName">Auren</h1></div><canvas class="regionEmblem" id="regionFlag" width="64" height="64" aria-label="Country insignia"></canvas></div>
+      <p id="regionStatus"></p>
+      <div class="statRow"><span>● <b id="garrison">50</b> soldiers</span><span id="production">+50 / 5s</span></div>
+      <div id="activityStats" class="activityStats" hidden></div>
+      <details id="upgradeDetails" open>
+        <summary>Territory upgrades</summary>
+      <div id="upgrades">
+        <div class="upgradeRow">
+          <div><b>Army production</b><small id="armyLevel"></small></div><button id="armyUpgrade"></button>
+        </div>
+        <div class="upgradeRow">
+          <div><b>Economy</b><small id="economyLevel"></small></div><button id="economyUpgrade"></button>
+        </div>
+      </div>
+      </details>
+      <div id="orderControls">
+        <div class="share"><label for="share">Troops to send</label><strong id="shareValue">75%</strong></div>
+        <div class="quickShare" aria-label="Quick troop shares">
+          <button data-share="25">25%</button><button data-share="50">50%</button>
+          <button data-share="75">75%</button><button data-share="100">100%</button>
+        </div>
+        <input id="share" type="range" min="10" max="100" step="5" value="75">
+      </div>
+      <div id="orderPreview" class="orderPreview" hidden></div>
+      <button id="useSource" hidden>Use as source</button>
+      <button id="send" hidden>Send troops</button>
+      <p class="hint" id="hint">Drag this insignia to a neighboring territory.</p>
+    </section>
+    <div class="mini"><canvas id="miniMap" aria-label="World minimap"></canvas><small>WORLD MAP</small></div>
+    <section class="activity">
+      <button id="logToggle" aria-expanded="false">Command log <span>⌃</span></button>
+      <div id="logList" hidden></div>
+    </section>
+    <div id="toast" role="status"></div>
+    <div id="battleNotice" class="battleNotice" hidden>
+      <button id="noticeFocus" title="Show on map"></button>
+      <button id="noticeDismiss" aria-label="Dismiss battle update">×</button>
+    </div>
+    <dialog id="mainMenu">
+      <div class="menuLayout">
+        <section class="menuHero">
+          <div class="eyebrow">✳ FRONTIERS · WORLD COMMAND</div>
+          <canvas id="heroEmblems" width="480" height="190" aria-label="Examples of country insignia"></canvas>
+          <h1>World<br>Command</h1>
+          <p>Lead a fictional nation across twelve continents. Secure each map and bring your growing empire into the next.</p>
+          <button class="primary" id="menuPrimary">Start campaign</button>
+          <button id="menuNew" hidden>New campaign</button>
+          <!-- FRONTIERS_ANDROID_DOWNLOAD -->
+          <small class="note">20 countries per map · 120 maps · Offline play</small>
+        </section>
+        <section class="instructions" aria-labelledby="instructionsTitle">
+          <div class="eyebrow">FIELD MANUAL</div>
+          <h2 id="instructionsTitle">How to play</h2>
+          <div class="instructionGrid">
+            <article><b>01 · Choose a nation</b><p>Start with one territory, 50 soldiers and $100. Each map contains 20 countries.</p></article>
+            <article><b>02 · Move troops</b><p>Drag your insignia onto neighboring land, or tap a source and target. Choose a troop share before sending.</p></article>
+            <article><b>03 · Capture territory</b><p>Attack rivals or neutral land. Soldiers clash one for one. Only troops at home can defend a territory.</p></article>
+            <article><b>04 · Grow your economy</b><p>All conquered land keeps producing every 5 seconds, including earlier maps. Captures yield loot. Each territory holds up to 8,000 soldiers.</p></article>
+            <article><b>05 · Upgrade locally</b><p>Select your territory to improve army production or income. Upgrades cost treasury funds and apply to that territory.</p></article>
+            <article><b>06 · Advance to the next map</b><p>Secure all 20 countries to advance. Choose a reserve base and send troops to a marked landing site. Secure all 120 maps to win.</p></article>
+          </div>
+          <p class="manualFoot">Map labels show troops at home. Select a country for incoming and outgoing counts. Pan empty space, zoom with the wheel or pinch, and use World or Land to change scale. Rivals act in real time. Pause with the button or Space. Select a friendly territory, then a rival, to send with the button. Your campaign saves locally.</p>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="startDialog">
+      <div class="eyebrow">FRONTIERS · WORLD COMMAND</div>
+      <h2>Choose your country</h2>
+      <p>Choose your starting continent and country on its first map. Starting a new campaign replaces the local save.</p>
+      <label>Continent <select id="startContinent"></select></label>
+      <label>Country <select id="startCountry"></select></label>
+      <button class="primary" id="start">Start campaign</button>
+      <button id="backToMenu">Back to menu</button>
+      <small class="note">12 continents · 2,400 territories · Offline play</small>
+    </dialog>
+    <dialog id="endDialog">
+      <div class="eyebrow">CAMPAIGN COMPLETE</div>
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <button class="primary" id="endAction">Next map</button>
+      <button id="endNew">Main menu</button>
+    </dialog>
+  </main>
+  <script src="world.js?v=14"></script>
+  <script src="emblems.js?v=14"></script>
+  <script src="tactics.js?v=14"></script>
+  <script src="frontier-ui.js?v=14"></script>
+</body>
+</html>

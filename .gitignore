@@ -1,0 +1,9 @@
+work/
+outputs/
+.DS_Store
+node_modules/
+_site/
+**/build/
+.gradle/
+**/.gradle/
+local.properties

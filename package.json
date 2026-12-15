@@ -1,0 +1,13 @@
+{
+  "name": "frontiers-world-command",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test world.test.js tactics.test.js",
+    "playtest": "node playtest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
