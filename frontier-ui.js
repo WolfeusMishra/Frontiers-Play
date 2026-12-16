@@ -598,24 +598,9 @@
     emblems.draw(c,240,92,57,0,color(0),true)
     emblems.draw(c,402,111,34,2,color(2))
   }
-  window.FrontiersHost={
-    pause(){
-      if(started){game.paused=true;updateUI();save()}
-    },
-    back(){
-      if($('startDialog').open){backToMenu();return true}
-      if($('endDialog').open){$('endNew').click();return true}
-      if($('mainMenu').open){
-        if(menuContext){$('menuPrimary').click();return true}
-        return false
-      }
-      if(started){openMenu(true);return true}
-      return false
-    }
-  }
   if(window.innerWidth<700)$('upgradeDetails').open=false
   fillCountries(0);resize();focus(0);updateUI();drawHero();openMenu()
   requestAnimationFrame(frame)
-  if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')
+  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))
     navigator.serviceWorker.register('./sw.js').catch(()=>{})
 })()

@@ -1,6 +1,6 @@
 # Frontiers — World Command
 
-Play the public build at [Frontiers-Play](https://onlineanuragmishra.github.io/Frontiers-Play/). The deployed game includes an Android APK download.
+Play [Frontiers in your browser](https://wolfeusmishra.github.io/Frontiers-Play/). No install is needed. The game runs offline after it has loaded once.
 
 An offline, real-time strategy game prototype for desktop and mobile browsers. Lead a fictional country through a staged world campaign using original maps and insignia.
 
@@ -14,19 +14,11 @@ npm start
 
 Open http://127.0.0.1:4173 in your browser. You can also open `index.html` directly on desktop for play. For iOS installation and offline caching, host the folder on HTTPS, open it in Safari, then use Share → Add to Home Screen. The service worker caches the game after the first successful load. Browser storage must be enabled for saves.
 
-## Android and GitHub Pages
+## GitHub Pages
 
-The Android app bundles the game and runs offline in a WebView. It requires Android 8 or later and a current Android System WebView. The GitHub Actions workflow builds a debug-signed APK and uploads it as the `frontiers-android-debug` artifact. When Pages is enabled, the same APK is also available from the web game's download button.
+GitHub Actions runs the simulation tests and publishes the browser game to [GitHub Pages](https://wolfeusmishra.github.io/Frontiers-Play/) whenever `main` changes. The game supports desktop and mobile browsers, including Safari on iPhone. On iOS, Safari can add it to the Home Screen.
 
-To build locally, install JDK 17, Gradle 8.9 and Android SDK platform 35 with build tools 35.0.0, then run
-
-```sh
-gradle -p android :app:assembleDebug
-```
-
-The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Debug signing keys can differ between builds, so Android may require uninstalling an earlier debug build before installing another. A production release needs a maintained signing key.
-
-For Pages, select GitHub Actions as the publishing source under Settings → Pages. Private repository Pages availability depends on the GitHub plan. The workflow skips deployment when Pages is unavailable and still builds the APK.
+The repository stores the game source and its playtest notes. The Releases panel is for versioned source snapshots. The live browser game is deployed through GitHub Pages.
 
 ## Play
 
@@ -51,5 +43,6 @@ Pan by dragging empty space, zoom with the wheel or pinch, and use the minimap t
 - `frontier-ui.css` styles the responsive interface.
 - `sw.js` provides offline caching.
 - `PLAYTEST.md` records the reference comparison and verification.
+- `scripts/prepare-site.js` assembles the browser files for Pages.
 
 Run `npm test` for simulation tests and `npm run playtest` for scripted campaign playthroughs.

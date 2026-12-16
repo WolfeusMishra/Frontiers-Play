@@ -1,5 +1,5 @@
-const CACHE='frontiers-staged-v14'
-const ASSETS=['./','./index.html','./world.js?v=14','./emblems.js?v=14','./tactics.js?v=14','./frontier-ui.js?v=14','./frontier-ui.css?v=14','./manifest.webmanifest','./icon.svg']
+const CACHE='frontiers-browser-v15'
+const ASSETS=['./','./index.html','./world.js?v=15','./emblems.js?v=15','./tactics.js?v=15','./frontier-ui.js?v=15','./frontier-ui.css?v=15','./manifest.webmanifest','./icon.svg']
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))
   self.skipWaiting()

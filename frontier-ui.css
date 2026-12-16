@@ -162,8 +162,3 @@ dialog button{margin-top:8px;width:100%}
   .command{max-height:calc(100% - 70px)}
 }
 
-.apkDownload{
-  display:inline-block;margin-top:10px;padding:9px 13px;border:1px solid #718756;
-  border-radius:8px;color:var(--lime);text-decoration:none;font-weight:650;font-size:13px
-}
-.apkDownload:hover{text-decoration:underline}
