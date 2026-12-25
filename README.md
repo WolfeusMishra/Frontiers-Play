@@ -1,5 +1,7 @@
 # Frontiers — World Command
 
+**Free to use · Proprietary software.** You may use the app and its authorized releases at no charge. All rights to the original code and project materials are reserved. See the [license](LICENSE).
+
 Play [Frontiers in your browser](https://wolfeusmishra.github.io/Frontiers-Play/). No install is needed. The game runs offline after it has loaded once.
 
 An offline, real-time strategy game prototype for desktop and mobile browsers. Lead a fictional country through a staged world campaign using original maps and insignia.
